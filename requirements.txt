@@ -29,6 +29,7 @@ langchain-groq
 
 # --- Evaluation ---
 pytest
+langchain-community
 
-# --- Corpus fetch (one-off, could be removed after data/corpus is populated) ---
-datasets
+# Corpus fetch uses stdlib urllib against HuggingFace's rows API - no `datasets`
+# dependency needed. See scripts/fetch_corpus.py for why.

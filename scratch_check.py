@@ -28,23 +28,27 @@ def check(name):
 
 
 from src.config import settings  # noqa: E402
+from src.llm.router import as_text  # noqa: E402
 
 
 @check("1. Gemini")
 def _gemini():
     from langchain_google_genai import ChatGoogleGenerativeAI
     llm = ChatGoogleGenerativeAI(
-        model=settings.gemini_model,
+        model=settings.fallback_model,
         google_api_key=settings.google_api_key,
+        max_retries=1,
+        timeout=15,  # fail fast: a saturated free tier should not stall setup
     )
-    return llm.invoke("Reply with exactly: OK").content.strip()
+    return as_text(llm.invoke("Reply with exactly: OK"))
 
 
 @check("2. Groq")
 def _groq():
     from langchain_groq import ChatGroq
-    llm = ChatGroq(model=settings.groq_model, api_key=settings.groq_api_key)
-    return llm.invoke("Reply with exactly: OK").content.strip()
+    llm = ChatGroq(model=settings.reason_model, api_key=settings.groq_api_key,
+                   max_retries=1, timeout=15)
+    return as_text(llm.invoke("Reply with exactly: OK"))
 
 
 @check("3. fastembed")

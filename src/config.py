@@ -24,8 +24,28 @@ class Settings(BaseSettings):
     # (Counsel, Opposing Counsel); Groq is fast and generous for the cheap
     # structured work (metadata extraction, query refinement). One provider
     # everywhere means one rate limit wall kills the whole demo.
-    gemini_model: str = "gemini-2.0-flash"
-    groq_model: str = "llama-3.3-70b-versatile"
+    #
+    # PIN EXACT VERSIONS. Aliases like "gemini-flash-latest" look convenient and
+    # are a trap for this project specifically: the model silently changes under
+    # you, and your eval scorecard from yesterday is no longer comparable to
+    # today's. We set temperature=0 for reproducibility - floating the model
+    # version would throw that away for nothing.
+    #
+    # These do get retired. When a 404 says a model is gone, ask the API what it
+    # serves now rather than guessing:
+    #   curl "https://generativelanguage.googleapis.com/v1beta/models?key=$KEY"
+    #   curl https://api.groq.com/openai/v1/models -H "Authorization: Bearer $KEY"
+    #
+    # ROUTING, DECIDED BY MEASUREMENT (2026-12-31):
+    #   gemini-3.8-flash : 60.4s -> 503 UNAVAILABLE (sustained, free tier)
+    #   groq 120b        :  0.7s -> OK
+    # Gemini's free tier was saturated, so Groq serves BOTH tiers and Gemini is
+    # demoted to fallback. The two-tier design is unchanged - only which model
+    # fills each slot. Re-measure before assuming this is still the right call.
+    reason_model: str = "openai/gpt-oss-120b"  # arguments, rebuttals, judging
+    fast_model: str = "openai/gpt-oss-20b"     # extraction, query rewriting
+    fallback_model: str = "gemini-3.8-flash"   # different provider, so a Groq
+                                               # outage does not kill everything
 
     # --- Vector store ---
     qdrant_url: str = "http://localhost:6333"

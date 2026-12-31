@@ -1,96 +1,98 @@
-"""Pull a small corpus of Indian Supreme Court judgments into data/corpus/.
+"""Download a small corpus of Indian Supreme Court judgments into data/corpus/.
 
-Two decisions worth understanding here:
+HISTORY, because the rewrite is the lesson:
 
-1. STREAMING. These datasets run to millions of documents. `streaming=True`
-   pulls records lazily over HTTP instead of downloading the whole archive, so
-   we take 60 and stop. Downloading 12M judgments to use 60 would be absurd.
+The first version used `datasets.load_dataset(streaming=True)` against
+Sarthak213/parailegal-sc-judgments. It hung with no output and wrote nothing.
+The cause was not the network: ONE ROW of that dataset is 34 MB, because it
+packs a full-text index into every record. "Streaming" still had to pull tens
+of megabytes before yielding a single document.
 
-2. SCHEMA DISCOVERY AT RUNTIME. Every one of these datasets names its text
-   column differently (`text`, `judgment`, `content`, `case_text`...), and the
-   HF dataset viewer is currently erroring on some of them. Rather than hardcode
-   a guess that breaks, we grab the first record, find the longest string field,
-   and treat that as the judgment body. Defensive, and it costs five lines.
+Diagnosing that took one HTTP call to HuggingFace's rows API - which turned out
+to be the thing we should have used in the first place. So this version:
+
+  - drops the `datasets` dependency entirely and uses urllib from the stdlib
+  - inspects row size before trusting a dataset
+  - picks therajasekhar/sc-judgments-indic-v1 (config "en"), whose `text_en`
+    field is the actual judgment body
+
+Two filters worth noting. The dataset ships a `garbled` flag marking records
+whose OCR failed - free quality control, so we honour it. And we start at a
+high offset because the corpus is ordered by year: 1950s judgments are scanned
+and mangled, while recent ones are clean digital text with explicit "Issue for
+Consideration" sections, which is exactly the structure our agents reason over.
 
 Run:  python scripts/fetch_corpus.py
 """
 
+import json
 import re
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
-from datasets import load_dataset
-
 OUT = Path("data/corpus")
+
+DATASET = "therajasekhar/sc-judgments-indic-v1"
+CONFIG = "en"
+TEXT_FIELD = "text_en"
+
 TARGET_DOCS = 60
-MIN_CHARS = 2000  # skip stubs and procedural one-pagers; we want real reasoning
+START_OFFSET = 30_000  # skip the old, OCR-garbled end of the corpus
+PAGE = 100             # rows API caps a page at 100
+MIN_CHARS = 3_000      # skip procedural one-pagers with no reasoning
+MAX_CHARS = 60_000     # skip outliers that would dominate the index
 
-# Tried in order. First one that yields usable text wins.
-CANDIDATES = [
-    "Sarthak213/parailegal-sc-judgments",
-    "KanoonGPT/indian-case-laws",
-    "therajasekhar/sc-judgments-indic-v1",
-]
+ROWS_URL = "https://datasets-server.huggingface.co/rows"
 
 
-def longest_text_field(record: dict) -> str | None:
-    """Return the key holding the most text. That is the judgment body."""
-    text_fields = {k: v for k, v in record.items() if isinstance(v, str)}
-    if not text_fields:
-        return None
-    return max(text_fields, key=lambda k: len(text_fields[k]))
+def fetch_page(offset: int, length: int) -> list[dict]:
+    query = urllib.parse.urlencode(
+        {"dataset": DATASET, "config": CONFIG, "split": "train",
+         "offset": offset, "length": length}
+    )
+    with urllib.request.urlopen(f"{ROWS_URL}?{query}", timeout=60) as resp:
+        payload = json.load(resp)
+    return [r["row"] for r in payload.get("rows", [])]
+
+
+def usable(row: dict) -> bool:
+    """Keep only clean judgments of a sensible length."""
+    if row.get("garbled"):
+        return False
+    return MIN_CHARS <= len(row.get(TEXT_FIELD) or "") <= MAX_CHARS
 
 
 def slugify(value: str, fallback: str) -> str:
-    slug = re.sub(r"[^a-zA-Z0-9]+", "_", value)[:60].strip("_")
-    return slug or fallback
-
-
-def try_dataset(name: str) -> int:
-    print(f"\n--> trying {name}")
-    ds = load_dataset(name, split="train", streaming=True)
-    it = iter(ds)
-
-    first = next(it)
-    field = longest_text_field(first)
-    if field is None:
-        print("    no string fields; skipping")
-        return 0
-    print(f"    columns: {list(first.keys())}")
-    print(f"    using text column: {field!r}")
-
-    written = 0
-    for i, rec in enumerate([first, *it]):
-        if written >= TARGET_DOCS:
-            break
-        body = rec.get(field) or ""
-        if len(body) < MIN_CHARS:
-            continue
-        # Prefer a human-readable filename if the record offers a title-ish field.
-        title = next(
-            (rec[k] for k in ("title", "case_name", "name", "case_title")
-             if isinstance(rec.get(k), str) and rec[k]),
-            "",
-        )
-        fname = f"{written:03d}_{slugify(title, f'judgment_{i}')}.txt"
-        (OUT / fname).write_text(body, encoding="utf-8")
-        written += 1
-
-    print(f"    wrote {written} documents")
-    return written
+    return re.sub(r"[^a-zA-Z0-9]+", "_", value)[:60].strip("_") or fallback
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in CANDIDATES:
-        try:
-            if try_dataset(name) >= 10:
-                print(f"\nCorpus ready in {OUT.resolve()}")
-                return
-        except Exception as e:
-            print(f"    failed: {type(e).__name__}: {e}")
-    raise SystemExit(
-        "\nAll candidate datasets failed. Tell me the errors - do not improvise a scraper."
-    )
+    written, offset = 0, START_OFFSET
+
+    while written < TARGET_DOCS:
+        rows = fetch_page(offset, PAGE)
+        if not rows:
+            break
+        print(f"  offset {offset}: {len(rows)} rows fetched")
+
+        for row in rows:
+            if written >= TARGET_DOCS:
+                break
+            if not usable(row):
+                continue
+            name = slugify(row.get("case_id") or "", f"judgment_{offset}_{written}")
+            (OUT / f"{written:03d}_{name}.txt").write_text(
+                row[TEXT_FIELD], encoding="utf-8"
+            )
+            written += 1
+
+        offset += PAGE
+
+    if written == 0:
+        raise SystemExit("No usable documents. Tell me - do not improvise a scraper.")
+    print(f"\nWrote {written} judgments to {OUT.resolve()}")
 
 
 if __name__ == "__main__":
