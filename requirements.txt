@@ -29,3 +29,6 @@ langchain-groq
 
 # --- Evaluation ---
 pytest
+
+# --- Corpus fetch (one-off, could be removed after data/corpus is populated) ---
+datasets
