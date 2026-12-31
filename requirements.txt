@@ -1,0 +1,31 @@
+# Unpinned on purpose for now: we let pip resolve a working set today, then
+# `pip freeze > requirements.lock.txt` once everything is proven. Pinning versions
+# you haven't tested yet is cargo-culting, not reproducibility.
+
+# --- API layer ---
+fastapi
+uvicorn[standard]
+python-multipart          # FastAPI needs this to accept file uploads
+python-dotenv
+pydantic
+pydantic-settings
+
+# --- Document ingestion ---
+pymupdf                   # fast, accurate PDF text extraction
+pytesseract               # OCR fallback for scanned PDFs (needs the Tesseract binary)
+pillow                    # pytesseract works on PIL images
+
+# --- Retrieval ---
+qdrant-client
+fastembed                 # ONNX embeddings: no PyTorch, ~50MB instead of ~2GB
+rank-bm25                 # sparse keyword search, pure Python, no index server
+
+# --- Agents ---
+langchain
+langchain-core
+langgraph
+langchain-google-genai
+langchain-groq
+
+# --- Evaluation ---
+pytest

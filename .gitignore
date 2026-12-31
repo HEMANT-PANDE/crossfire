@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+qdrant_storage/
+data/corpus/
+data/uploads/
+.cache/
+.pytest_cache/
+node_modules/
+web/.next/
+web/out/
+.DS_Store
