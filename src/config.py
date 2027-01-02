@@ -61,6 +61,7 @@ class Settings(BaseSettings):
 
     # --- Vector store ---
     qdrant_url: str = "http://localhost:6333"
+    qdrant_api_key: str = ""  # Qdrant Cloud only; local Docker has none
     collection_name: str = "judgments"
     embed_model: str = "BAAI/bge-small-en-v1.5"  # 384-dim, strong for its size
     embed_dim: int = 384
