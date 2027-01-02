@@ -24,8 +24,7 @@ rank-bm25                 # sparse keyword search, pure Python, no index server
 langchain
 langchain-core
 langgraph
-langchain-google-genai
-langchain-groq
+langchain-aws  # Amazon Bedrock
 
 # --- Evaluation ---
 pytest
@@ -33,3 +32,4 @@ langchain-community
 
 # Corpus fetch uses stdlib urllib against HuggingFace's rows API - no `datasets`
 # dependency needed. See scripts/fetch_corpus.py for why.
+boto3  # S3 storage for uploads

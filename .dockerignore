@@ -1,0 +1,10 @@
+.env
+.git
+.cache
+.pytest_cache
+**/__pycache__
+qdrant_storage
+data/corpus
+web
+docs
+tests

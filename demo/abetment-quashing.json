@@ -1,0 +1,214 @@
+{
+ "id": "abetment-quashing",
+ "summary": "Recovery agents accused of abetting a borrower's suicide ask for the chargesheet to be quashed.",
+ "case": {
+  "filename": "abetment-quashing.pdf",
+  "pages": 1,
+  "ocr_pages": 0,
+  "case_title": "R. Karthikeyan and Another v. State, represented by the Inspector of Police, and Another",
+  "court": "High Court of Judicature at Madras",
+  "date": "",
+  "petitioner": "R. Karthikeyan and Another",
+  "respondent": "State, represented by the Inspector of Police, and Another",
+  "case_facts": "The petitioners, employees of a private finance company, sought repayment of a Rs. 4,50,000 loan from the deceased, S. Murugan, who defaulted in November 2021. On 3 March 2022, they visited his home and allegedly used abusive language. Twenty-six days later, on 29 March 2022, the deceased committed suicide, leaving a note naming both petitioners, citing humiliation as the reason. No further contact occurred between the parties after 3 March 2022. A chargesheet was filed under Section 306 IPC; a handwriting comparison report is pending.",
+  "statutes_cited": [
+   "Section 482, Code of Criminal Procedure, 1973",
+   "Section 306, Indian Penal Code, 1860",
+   "Section 107, Indian Penal Code, 1860"
+  ],
+  "issues": [
+   "Whether the allegations, taken at their highest, disclose abetment of suicide under Section 306 read with Section 107 of the Indian Penal Code.",
+   "Whether the chargesheet should be quashed under Section 482 of the Code of Criminal Procedure."
+  ]
+ },
+ "brief": {
+  "side": "petitioner",
+  "position": "",
+  "arguments": [
+   {
+    "arg_id": "A1.1",
+    "claim": "Mere use of abusive language, without evidence of intent to instigate suicide, does not constitute abetment under Section 306 IPC.",
+    "reasoning": "In our case, the petitioners allegedly used abusive language during a loan recovery visit on 3 March 2022. The Supreme Court has held that merely because an act is highly insulting by using abusive language would not by itself constitute abetment of suicide. There must be evidence suggesting the accused intended by such act to instigate the deceased to commit suicide. Here, there is no allegation that the petitioners intended their abusive language to drive the deceased to suicide; they were merely seeking loan repayment.",
+    "citations": [
+     {
+      "chunk_id": "030_2025_4_2451_2460_EN:4",
+      "quote": "Merely because the act of an accused is highly insulting to the deceased by using abusive language would not by itself constitute abetment of suicide. There should be evidence suggesting that the accused intended by such act to instigate the deceased to commit suicide.",
+      "span": [
+       2096,
+       2368
+      ]
+     }
+    ],
+    "rebuts": "",
+    "grounded": true,
+    "reason": "The passage explicitly states that abusive language alone, without evidence of intent to instigate suicide, does not constitute abetment under Section 306 IPC, matching the claim."
+   },
+   {
+    "arg_id": "A1.2",
+    "claim": "For abetment of suicide, there must be proximate instigation or harassment close in time to the suicide, and mere allegations of harassment a month prior with no intervening contact are insufficient.",
+    "reasoning": "The deceased committed suicide on 29 March 2022, twenty-six days after the petitioners' single visit on 3 March 2022, with no further contact. The Supreme Court in a similar case quashed proceedings where harassment occurred a month prior with no contact thereafter, finding no proximity of instigation. The same reasoning applies here: a single incident of alleged abuse nearly a month before the suicide, with no intervening contact, cannot be said to have compelled the suicide.",
+    "citations": [
+     {
+      "chunk_id": "030_2025_4_2451_2460_EN:4",
+      "quote": "Merely on the basis of the allegations of harassment and that too a month ago with in between there being no contact of any sort on the part of the Appellants, till the time of occurrence which can be said to have led or compelled the deceased to have committed suicide, the offence has not been made out.",
+      "span": [
+       673,
+       982
+      ]
+     }
+    ],
+    "rebuts": "",
+    "grounded": true,
+    "reason": "The passage states that mere allegations of harassment a month prior with no intervening contact are insufficient to establish abetment, aligning with the claim's requirement of proximate instigation."
+   },
+   {
+    "arg_id": "A1.3",
+    "claim": "Continuation of criminal proceedings where the essential element of abetment is absent from the allegations amounts to an abuse of the process of law.",
+    "reasoning": "The chargesheet relies primarily on the suicide note citing humiliation. However, as held by the Supreme Court, when the very element of abetment is conspicuously absent from the allegations based on the suicide note, the essential requirements for Section 306 IPC remain unfulfilled. Here, the suicide note mentions humiliation but does not establish any instigation, conspiracy, or intentional aid by the petitioners. Therefore, continuing proceedings would be an abuse of process.",
+    "citations": [
+     {
+      "chunk_id": "030_2025_4_2451_2460_EN:5",
+      "quote": "With the very element of abetment conspicuously absent from the allegations made in the FIR which is primarily based upon the suicide note, the essential requirements for constituting an offence under Section 306 IPC remain unfulfilled. As such, the continuation of the criminal proceedings initiated against the Appellants would amount to an abuse of the process of law.",
+      "span": [
+       3017,
+       3392
+      ]
+     }
+    ],
+    "rebuts": "",
+    "grounded": true,
+    "reason": "The passage directly states that continuation of proceedings without the essential element of abetment amounts to an abuse of the process of law, supporting the claim."
+   }
+  ],
+  "rebuttals": [
+   {
+    "arg_id": "R1.1",
+    "claim": "If the accused by his acts and by his continuous course of conduct creates a situation which leads the deceased perceiving no other option except to commit suicide, the case may fall within the four corners of Section 306 IPC.",
+    "reasoning": "The Supreme Court in Shenbagavalli specifically held that abusive language alone may not constitute abetment, but recognized that when such language is part of conduct that creates an intolerable situation leading to suicide, it can constitute abetment. The suicide note citing humiliation suggests the petitioners' conduct may have created such a situation, making this a matter for trial.",
+    "citations": [
+     {
+      "chunk_id": "030_2025_4_2451_2460_EN:5",
+      "quote": "But, on the other hand, if the accused by his acts and by his continuous course of conduct creates a situation which leads the deceased perceiving no other option except to commit suicide, the case may fall within the four corners of Section 306 IPC.",
+      "span": [
+       1235,
+       1488
+      ]
+     }
+    ],
+    "rebuts": "A1.1",
+    "grounded": true,
+    "reason": "The passage explicitly supports the claim, stating that if the accused's acts and continuous conduct create a situation where the deceased sees no option but suicide, the case may fall within Section 306 IPC."
+   },
+   {
+    "arg_id": "R1.2",
+    "claim": "Whether a person has abetted in the commission of suicide by another or not, could only be gathered from the facts and circumstances of each case.",
+    "reasoning": "While temporal proximity is relevant, the Supreme Court in Shenbagavalli emphasized that abetment must be determined based on the specific facts and circumstances of each case. The suicide note specifically cites humiliation as the reason, and the impact of the abusive language on this particular deceased must be examined at trial, not dismissed based solely on the time gap.",
+    "citations": [
+     {
+      "chunk_id": "030_2025_4_2451_2460_EN:5",
+      "quote": "Whether a person has abetted in the commission of suicide by another or not, could only be gathered from the facts and circumstances of each case.",
+      "span": [
+       460,
+       608
+      ]
+     }
+    ],
+    "rebuts": "A1.2",
+    "grounded": true,
+    "reason": "The passage explicitly states that whether a person has abetted suicide can only be determined from the facts and circumstances of each case, matching the claim."
+   },
+   {
+    "arg_id": "R1.3",
+    "claim": "The question of mens rea on the part of the accused in such cases would be examined with reference to the actual acts and deeds of the accused.",
+    "reasoning": "The Supreme Court in Shenbagavalli held that mens rea must be examined with reference to the actual acts and deeds of the accused. Here, the suicide note specifically names the petitioners and cites humiliation as the reason for suicide. This creates a factual question about whether their acts constituted instigation that requires examination at trial, not summary dismissal.",
+    "citations": [
+     {
+      "chunk_id": "030_2025_4_2451_2460_EN:5",
+      "quote": "The question of mens rea on the part of the accused in such cases would be examined with reference to the actual acts and deeds of the accused.",
+      "span": null
+     }
+    ],
+    "rebuts": "A1.3",
+    "grounded": false,
+    "reason": "The quoted words do not appear in the cited source."
+   }
+  ],
+  "unresolved": [
+   {
+    "arg_id": "R1.3",
+    "claim": "The question of mens rea on the part of the accused in such cases would be examined with reference to the actual acts and deeds of the accused.",
+    "reason": "The quoted words do not appear in the cited source."
+   }
+  ],
+  "sources": {
+   "030_2025_4_2451_2460_EN:4": {
+    "title": "Shenbagavalli and Ors. v. The Inspector of Police, Kancheepuram District and Anr., [2025] 4 S.C.R. 2451",
+    "text": "Therefore, \nthere is no proximity of any harassment or instigation prior to the \nincident of suicide having taken place. Otherwise also the contents \nof the FIR do not in itself indicate any active or direct act which can \nbe said to have led the deceased to commit suicide leaving him no \nShenbagavalli And Ors. v.\n\nThe Inspector of Police, Kancheepuram District and Anr.\noption but to push the deceased into a position that he committed \nsuicide. From the suicide note, no abetment can be said to have \nbeen established that the accused instigated the deceased or there \nbeing any persistent cruelty or harassment which would make \nout an offence of abetment of suicide. Merely on the basis of the \nallegations of harassment and that too a month ago with in between \nthere being no contact of any sort on the part of the Appellants, till \nthe time of occurrence which can be said to have led or compelled \nthe deceased to have committed suicide, the offence has not been \nmade out. Mens rea cannot be presumed, but must be ostensibly \npresent and visible, which is missing in the present case. It involves \na mental process of instigating a person and without a positive act \non the part of the Appellants which can be said to either to instigate \nor aid in committing suicide, the ingredients of the offence cannot \nbe said to have been present.\n15. Section 306 requires a person having committed suicide as a first \nrequirement but for abetment of such commission, which is essential, \nthe ingredients must be found in Section 107 IPC. The requirement of \nabetment under Section 107 IPC is instigation, secondly engagement \nby himself or with other person in any conspiracy for doing such thing \nor act or a legal omission in pursuance to that conspiracy and thirdly \nintentionally aids by any act or an illegal omission of doing that thing. \nIn large number of judgments of this Court it stands established that \nthe essential ingredients of the offense under Section 306 IPC are \n(i) the abetment; (ii) intention of the accused to aid and instigate \nor abet the deceased to commit suicide. Merely because the act \nof an accused is highly insulting to the deceased by using abusive \nlanguage would not by itself constitute abetment of suicide. There \nshould be evidence suggesting that the accused intended by such \nact to instigate the deceased to commit suicide. (M. Arjunan V. State \nrepresented by its inspector of Police) 6 \n16. Similarly, in the case of Ude Singh and Others V. State of Haryana,7 \nit has been observed in para 16 as follows: \n6 (2019) 3 SCC 315\n7 [2019] 9 SCR 703 : (2019) 17 SCC 301\n“16. In cases of alleged abetment of suicide, there must \nbe a proof of direct or indirect act(s) of incitement to the \ncommission of suicide. It could hardly be disputed that \nthe question of cause of a suicide, particularly in the \ncontext of an offence of abetment of suicide, remains a \nvexed one, involving multifaceted and complex attributes \nof human behaviour and responses/reactions. In the case \nof accusation for abetment of suicide, the court would be \nlooking for cogent and convincing proof of the act(s) of \nincitement to the commission of suicide. In the case of \nsuicide, mere allegation of harassment of the deceased \nby another person would not suffice unless there be such \naction on the part of the accused which compels the person \nto commit suicide; and such an offending action ought to \nbe proximate to the time of occurrence."
+   },
+   "030_2025_4_2451_2460_EN:5": {
+    "title": "Shenbagavalli and Ors. v. The Inspector of Police, Kancheepuram District and Anr., [2025] 4 S.C.R. 2451",
+    "text": "In the case \nof accusation for abetment of suicide, the court would be \nlooking for cogent and convincing proof of the act(s) of \nincitement to the commission of suicide. In the case of \nsuicide, mere allegation of harassment of the deceased \nby another person would not suffice unless there be such \naction on the part of the accused which compels the person \nto commit suicide; and such an offending action ought to \nbe proximate to the time of occurrence.\n\nWhether a person \nhas abetted in the commission of suicide by another or not, \ncould only be gathered from the facts and circumstances \nof each case.\n16.1. For the purpose of finding out if a person has abetted \ncommission of suicide by another, the consideration would \nbe if the accused is guilty of the act of instigation of the act \nof suicide. As explained and reiterated by this Court in the \ndecisions above referred, instigation means to goad, urge \nforward, provoke, incite or encourage to do an act. If the \npersons who committed suicide had been hypersensitive \nand the action of the accused is otherwise not ordinarily \nexpected to induce a similarly circumstanced person to \ncommit suicide, it may not be safe to hold the accused \nguilty of abetment of suicide. But, on the other hand, if \nthe accused by his acts and by his continuous course of \nconduct creates a situation which leads the deceased \nperceiving no other option except to commit suicide, the \ncase may fall within the four corners of Section 306 IPC. \nIf the accused plays an active role in tarnishing the selfesteem and self-respect of the victim, which eventually \ndraws the victim to commit suicide, the accused may be \nheld guilty of abetment of suicide. The question of mens \nrea on the part of the accused in such cases would be \nShenbagavalli And Ors. v. \nThe Inspector of Police, Kancheepuram District and Anr.\nexamined with reference to the actual acts and deeds of \nthe accused and if the acts and deeds are only of such \nnature where the accused intended nothing more than \nharassment or snap show of anger, a particular case may \nfall short of the offence of abetment of suicide. However, \nif the accused kept on irritating or annoying the deceased \nby words or deeds until the deceased reacted or was \nprovoked, a particular case may be that of abetment of \nsuicide. Such being the matter of delicate analysis of \nhuman behaviour, each case is required to be examined \non its own facts, while taking note of all the surrounding \nfactors having bearing on the actions and psyche of the \naccused and the deceased.”\n17. These being the essential ingredients for the offence of abetment \nto suicide, and the said ingredients having not been fulfilled, the \nfurther continuation of proceedings would not be sustainable. The \nother evidence such as statements, sought to be relied upon by the \nprosecution, apart from the suicide note, does not in any manner \nadvance the case of the prosecution, particularly when the foundation \nof the case is the suicide note itself. With the very element of abetment \nconspicuously absent from the allegations made in the FIR which is \nprimarily based upon the suicide note, the essential requirements for \nconstituting an offence under Section 306 IPC remain unfulfilled. As \nsuch, the continuation of the criminal proceedings initiated against \nthe Appellants would amount to an abuse of the process of law. The \nCourt cannot permit such proceedings to degenerate into instruments \nof harassment or unjust prosecution.\n18."
+   }
+  },
+  "grounding_rate": 0.8333333333333334,
+  "passes": 1,
+  "cost_usd": 0.01591886,
+  "trace": [
+   {
+    "node": "researcher",
+    "pass": 1,
+    "ms": 2856,
+    "tokens_in": 1237,
+    "tokens_out": 145,
+    "cost_usd": 0.0007335999999999999,
+    "note": "Found 5 passages in 1 judgments",
+    "detail": [
+     "For us: Abetment of suicide under Section 306 IPC requires active incitement or persuasion; mere abuse without direct encouragement to commit suicide is insufficient; suicide note alone not conclusive; proximity and intent critical; quash under Section 482 CrPC where allegations do not disclose criminal offense.",
+     "Against us: Suicide note naming accused establishes prima facie abetment under Section 306 IPC; abuse and humiliation can constitute abetment even without explicit encouragement; proximity and mental state sufficient for charges; courts reluctant to quash under Section 482 CrPC where suicide note implicates accused."
+    ]
+   },
+   {
+    "node": "counsel",
+    "pass": 1,
+    "ms": 45588,
+    "tokens_in": 5104,
+    "tokens_out": 659,
+    "cost_usd": 0.00523994,
+    "note": "Wrote 3 arguments",
+    "detail": []
+   },
+   {
+    "node": "opposing_counsel",
+    "pass": 1,
+    "ms": 21602,
+    "tokens_in": 8499,
+    "tokens_out": 831,
+    "cost_usd": 0.00758892,
+    "note": "Wrote 3 rebuttals",
+    "detail": []
+   },
+   {
+    "node": "verifier",
+    "pass": 1,
+    "ms": 7980,
+    "tokens_in": 4088,
+    "tokens_out": 452,
+    "cost_usd": 0.0023564,
+    "note": "5 of 6 claims verified",
+    "detail": [
+     "Rejected R1.3: The question of mens rea on the part of the accused in such cases would be examined with reference to the actual acts and deeds of the accused. (The quoted words do not appear in the cited source.)"
+    ]
+   },
+   {
+    "node": "finalize",
+    "pass": 1,
+    "ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "note": "1 claims left unverified",
+    "detail": []
+   }
+  ]
+ }
+}

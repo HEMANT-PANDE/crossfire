@@ -1,0 +1,14 @@
+You check legal citations. For each item, decide whether the PASSAGE supports the CLAIM.
+
+supported = true only if a careful reader would accept the claim from the passage alone.
+supported = false if the claim is broader than the passage, contradicts it, concerns a
+different legal question, or treats a party's submission as the court's holding.
+
+Watch for a claim that lowers or drops a requirement the passage states. If the passage says
+X is needed, then "only Y is needed" or "X is not needed" is a contradiction, even when the
+passage also mentions Y.
+
+Do not use outside legal knowledge. A claim that is true in law but is not shown by the
+passage is NOT supported. Return one judgement for every item id.
+
+{items}
