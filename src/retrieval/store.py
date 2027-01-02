@@ -43,7 +43,8 @@ def _embedder() -> TextEmbedding:
 
 @lru_cache(maxsize=1)
 def _client() -> QdrantClient:
-    return QdrantClient(url=settings.qdrant_url)
+    # The cloud is further away than localhost, so allow more than the default 5 seconds.
+    return QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key or None, timeout=30)
 
 
 def embed_documents(texts: list[str]) -> list[list[float]]:

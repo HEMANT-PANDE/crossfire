@@ -48,6 +48,24 @@ nothing is kept. The IAM key needs only this:
   "Resource": "arn:aws:s3:::YOUR-BUCKET/uploads/*"}]}
 ```
 
+## Deploy
+
+- **Vectors:** create a Qdrant Cloud cluster, set `QDRANT_URL` and `QDRANT_API_KEY`, then run
+  `python scripts/index_corpus.py` once.
+- **API:** deploy the `Dockerfile` with the values from `.env.example`, plus `PORT=8000`,
+  `CORS_ORIGINS=https://your-site` and `FORWARDED_ALLOW_IPS=*`. Without the last one, every visitor
+  behind the host's proxy shares one hourly limit. Use it only behind a proxy. A visitor may still
+  fake their address; the daily limits apply to everyone together, so they still hold.
+- **Website:** deploy `web/` with `NEXT_PUBLIC_API_URL` set to the API's address.
+
+## Data source
+
+The 60 judgments come from
+[sc-judgments-indic-v1](https://huggingface.co/datasets/therajasekhar/sc-judgments-indic-v1) by
+therajasekhar, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is built from the
+[Indian Supreme Court Judgments](https://registry.opendata.aws/indian-supreme-court-judgments) collection on
+AWS Open Data. We kept 60 judgments from [2025] 4 S.C.R. and split them into passages.
+
 ## Limits
 
 - 60 judgments, all from one law report volume. Many real cases will find nothing relevant.

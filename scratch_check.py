@@ -56,7 +56,7 @@ def _embed():
 @check("3. Qdrant")
 def _qdrant():
     from qdrant_client import QdrantClient
-    client = QdrantClient(url=settings.qdrant_url)
+    client = QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key or None)
     cols = [c.name for c in client.get_collections().collections]
     return f"connected, collections={cols}"
 
