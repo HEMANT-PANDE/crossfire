@@ -1,115 +1,108 @@
 """One place that decides which model answers which question.
 
-Three ideas here, all of which you should be able to defend:
+1. TWO TIERS. Checking a quote and building a legal argument are not equally hard.
+   "reason" (writing) runs on the main model, "fast" (searching, checking) on the
+   second one. Each has its own region.
 
-1. TWO TIERS, NOT ONE MODEL. Extracting a case title from a header and
-   constructing a legal counter-argument are not the same difficulty, and paying
-   reasoning-model latency for the first one is waste. `tier="fast"` goes to
-   Groq (very fast, generous free limits), `tier="reason"` goes to Gemini.
+2. MODELS ARE CHOSEN IN .env, with no silent fallback. If half an eval run
+   quietly came from a different model, its score would describe neither.
 
-2. AUTOMATIC FALLBACK. Each tier's second choice is the other provider. When
-   Gemini's free quota runs out mid-demo, the call transparently retries on
-   Groq instead of raising. `.with_fallbacks()` is one line and it is the
-   difference between a demo that survives and one that dies on stage.
+3. A PERSISTENT CACHE. Same prompt, same answer, no second bill. It is also what
+   makes evals repeatable.
 
-3. A PERSISTENT CACHE. Identical prompt in, cached response out, across process
-   restarts. We will run the eval suite many times over the same 15 questions;
-   without this, every run re-bills every call and burns free-tier quota on
-   answers we already have. SQLite on disk, three lines, no custom code.
-
-Also note temperature=0 everywhere. Evaluation requires that the same input
-produces the same output - otherwise you cannot tell whether a score moved
-because of your change or because the model felt different today.
+4. HARD TOKEN LIMITS, in and out, on every call (see config.py).
 """
 
 from pathlib import Path
 
+from botocore.config import Config
+from langchain_aws import ChatBedrockConverse
 from langchain_community.cache import SQLiteCache
 from langchain_core.globals import set_llm_cache
-from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_groq import ChatGroq
 
 from src.config import settings
 
 Path(".cache").mkdir(exist_ok=True)
 set_llm_cache(SQLiteCache(database_path=".cache/llm.db"))
 
-
-# Fail fast, then fall over.
-#
-# Both provider SDKs retry internally with backoff (Google's defaults to 6
-# attempts). On a 503 that means the client grinds for over two minutes before
-# LangChain's fallback is even consulted - so the backup provider we added for
-# exactly this situation never gets a turn until the user has given up.
-#
-# Capping retries at 2 inverts that: one quick retry for a genuine blip, then
-# hand off to the other provider immediately. Measured on a live 503: ~2 min
-# before, a few seconds after.
-MAX_RETRIES = 1
-TIMEOUT_SECONDS = 15
+TIMEOUT_SECONDS = 90
+CHARS_PER_TOKEN = 3  # deliberately low, so the input limit errs on the safe side
 
 
-def _gemini(model: str):
-    return ChatGoogleGenerativeAI(
+def get_llm(tier: str = "reason"):
+    """A chat model. tier="reason" for arguments, "fast" for reading and checking."""
+    if tier not in ("reason", "fast"):
+        raise ValueError(f"unknown tier {tier!r}; expected 'reason' or 'fast'")
+    model, region = (
+        (settings.bedrock_model, settings.aws_region) if tier == "reason"
+        else (settings.bedrock_second_model, settings.bedrock_second_region)
+    )
+    # Claude's 5.x models reject a temperature setting; the others need 0 to stay steady.
+    fixed = {} if "claude-haiku-5" in model else {"temperature": 0}
+    return ChatBedrockConverse(
         model=model,
-        google_api_key=settings.google_api_key,
-        temperature=0,
-        max_retries=MAX_RETRIES,
-        timeout=TIMEOUT_SECONDS,
+        region_name=region,
+        max_tokens=(settings.max_output_tokens_reason if tier == "reason"
+                    else settings.max_output_tokens_fast),
+        # AWS's own client waits out throttling and network blips.
+        config=Config(read_timeout=TIMEOUT_SECONDS, retries={"max_attempts": 5, "mode": "adaptive"}),
+        **fixed,
     )
 
 
-def _groq(model: str):
-    return ChatGroq(
-        model=model,
-        api_key=settings.groq_api_key,
-        temperature=0,
-        max_retries=MAX_RETRIES,
-        timeout=TIMEOUT_SECONDS,
-    )
+def _check_size(prompt: str, max_tokens: int | None = None) -> None:
+    tokens = len(prompt) // CHARS_PER_TOKEN
+    if tokens > (max_tokens or settings.max_input_tokens):
+        raise ValueError(f"This case is too long to process (about {tokens:,} tokens).")
+
+
+def invoke_text(llm, prompt: str) -> str:
+    """Invoke a model and return plain text."""
+    _check_size(prompt)
+    return as_text(llm.invoke(prompt))
+
+
+def ask(tier: str, schema, prompt: str, attempts: int = 2, max_tokens: int | None = None):
+    """Invoke a model and get back a validated `schema` object.
+
+    Every agent goes through here, which also makes it the one function the tests
+    replace to run the whole graph without a network. max_tokens raises the input
+    limit for one call.
+    """
+    _check_size(prompt, max_tokens)
+    llm = get_llm(tier).with_structured_output(schema, include_raw=True)
+    for _ in range(attempts):
+        # A malformed reply is worth one more try. Real errors (bad key, no model
+        # access, spent quota) are raised by invoke() and not retried here.
+        #
+        # ponytail: the cache would replay the same bad reply, so the retry says
+        # something different. It also tells the model what went wrong.
+        reply = llm.invoke(prompt)
+        if reply["parsed"] is not None:
+            return reply["parsed"]
+        prompt += f"\n\nYour last reply did not fit the required format ({str(reply['parsing_error'])[:300]}). Try again."
+    raise RuntimeError("The model did not return a usable answer.")
 
 
 def as_text(message) -> str:
-    """Get plain text out of a model response, whatever provider produced it.
+    """Plain text from a reply, whichever model produced it.
 
-    Providers disagree about the shape of `.content`:
-      Groq      -> a plain string
-      Gemini 3.x -> a LIST of content blocks (text, thought signatures, ...)
-
-    Since any call can transparently fail over from one provider to the other,
-    the shape is not knowable at the call site. Normalising in one place means
-    the rest of the codebase never has to care - and we avoid a bug that would
-    only ever appear when the fallback fires, which is the worst possible time
-    to discover it.
+    Some return a string, others a list of blocks that can START with a thinking
+    block, so taking the first one would return the wrong thing.
     """
     content = message.content
     if isinstance(content, str):
         return content.strip()
-
-    parts = []
-    for block in content:
-        if isinstance(block, str):
-            parts.append(block)
-        elif isinstance(block, dict) and "text" in block:
-            parts.append(block["text"])
-    return "".join(parts).strip()
+    return "".join(
+        b if isinstance(b, str) else b.get("text", "") for b in content
+    ).strip()
 
 
-def get_llm(tier: str = "reason"):
-    """Return a chat model for the given tier, backed by the other provider.
-
-    tier="reason" -> Groq 120b  (argument construction, rebuttals, judging)
-    tier="fast"   -> Groq 20b   (metadata extraction, query rewriting)
-
-    Both fall back to Gemini. Keeping the backup on a DIFFERENT PROVIDER is the
-    point: a bigger Groq model is no help when Groq itself is the thing that is
-    down. Redundancy within one vendor is not redundancy.
-    """
-    if tier == "reason":
-        primary = _groq(settings.reason_model)
-    elif tier == "fast":
-        primary = _groq(settings.fast_model)
-    else:
-        raise ValueError(f"unknown tier {tier!r}; expected 'reason' or 'fast'")
-
-    return primary.with_fallbacks([_gemini(settings.fallback_model)])
+def cost_usd(usage: dict[str, dict]) -> float:
+    """Cost of {model name: token counts}, each model at its own price."""
+    prices = settings.model_prices
+    total = 0.0
+    for model, used in usage.items():
+        price_in, price_out = next((p for name, p in prices.items() if name in model), max(prices.values()))
+        total += used["input_tokens"] * price_in + used["output_tokens"] * price_out
+    return total / 1_000_000

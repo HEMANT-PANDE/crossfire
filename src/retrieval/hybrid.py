@@ -109,3 +109,20 @@ def hybrid_search(query: str, limit: int | None = None) -> list[Hit]:
     sparse = sparse_search(query, settings.top_k_sparse)
     fused = rrf_fuse([dense, sparse])
     return fused[:limit] if limit else fused
+
+
+def retrieve(query: str, limit: int | None = None) -> list[Hit]:
+    """The one retrieval entry point the rest of the system should call.
+
+    Everything above is a building block; this is the configured pipeline.
+    Agents ask for context and get whatever the current, measured-best setup
+    is - they do not each decide whether to rerank. When the scorecard changes
+    the answer, it changes in config.py and here, not in five call sites.
+    """
+    limit = limit or settings.top_n_rerank
+
+    if not settings.use_reranker:
+        return hybrid_search(query, limit)
+
+    from src.retrieval.rerank import rerank  # imported lazily: loading the
+    return rerank(query, hybrid_search(query, 40), limit)  # model costs seconds

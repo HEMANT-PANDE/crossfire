@@ -35,33 +35,9 @@ confidently wrong.**
 
 ## 3. Architecture
 
-```
-  PDF ──► INTAKE ──► chunks ──► Qdrant (dense) + BM25 (sparse)
-         OCR fallback                    ▲
-         metadata extract                │
-                                         │
-         ┌───────────────────────────────┘
-         │
-         ▼
-   ┌──────────┐
-   │RESEARCHER│◄────────────────┐  hybrid retrieve (RRF) + cross-encoder rerank
-   └────┬─────┘                 │
-        ▼                       │
-   ┌─────────┐                  │  retry with refined query
-   │ COUNSEL │                  │  (bounded by max_retries)
-   └────┬────┘                  │
-        ▼                       │
-  ┌─────────────────┐           │
-  │ OPPOSING COUNSEL│           │
-  └──────┬──────────┘           │
-         ▼                      │
-   ┌──────────┐  fail           │
-   │ VERIFIER ├─────────────────┘
-   └────┬─────┘
-        │ pass
-        ▼
-   BRIEF (JSON) ──► Next.js UI
-```
+![System architecture](architecture.png)
+
+Editable source: `architecture.drawio`.
 
 The Verifier → Researcher edge is the reason this is a graph and not a pipeline. When verification
 fails, the system does not give up and does not fabricate; it reformulates the query and searches
@@ -69,40 +45,17 @@ again, bounded by a retry limit. A DAG cannot express that.
 
 ## 4. Graph state
 
-```python
-class Chunk(TypedDict):
-    chunk_id: str
-    text: str
-    source: str        # judgment filename / citation
-    score: float
-
-class Argument(TypedDict):
-    arg_id: str
-    claim: str
-    reasoning: str
-    citations: list[str]     # chunk_ids
-
-class Verdict(TypedDict):
-    arg_id: str
-    grounded: bool
-    reason: str
-
-class BriefState(TypedDict):
-    case_id: str
-    case_facts: str
-    issues: list[str]
-    query: str                    # current retrieval query, refined on retry
-    retrieved: list[Chunk]
-    arguments: list[Argument]
-    rebuttals: list[Argument]
-    verdicts: list[Verdict]
-    unresolved: list[str]         # claims that failed grounding after max retries
-    retry_count: int
-    max_retries: int              # hard stop, default 2
-```
+Defined in `src/agents/state.py`.
 
 **Rule:** state holds what more than one node needs, or what must survive a retry. Everything else
 stays local to the node.
+
+Two keys have reducers:
+- `retrieved` merges instead of overwriting. A claim verified in pass 1 still cites a pass-1
+  chunk, so that chunk must still be there after pass 2 searches again.
+- `trace` appends. It drives the live progress in the UI and the numbers in the evals.
+
+A retry keeps every claim that passed and redoes only the ones that failed.
 
 ## 5. Components
 
@@ -125,30 +78,41 @@ embeddings blur together. Hybrid retrieval exists to catch what dense search mis
 scorecard measures the difference rather than claiming it.
 
 ### `src/agents/`
-- `state.py` — the TypedDict above.
-- `nodes.py` — researcher, counsel, opposing_counsel, verifier.
-- `graph.py` — StateGraph assembly, conditional edge, compile.
-- `prompts/` — prompts as versioned files, not inline strings.
+- `state.py`: shared state and reducers.
+- `schemas.py`: what each LLM call must return. Models cite short labels such as `S2`, never real ids.
+- `nodes.py`: researcher, counsel, opposing counsel, verifier, finalize, and the routing decision.
+- `graph.py`: wiring, and the public `run_brief()`.
+- `prompts/`: prompts as files, so a wording change is its own diff.
+
+The Researcher writes two queries, one for each side. With a single query, opposing counsel would
+argue from sources chosen to help us.
 
 ### `src/verifier/grounding.py`
-For each argument, every cited `chunk_id` must exist in the retrieved set **and** pass an
-entailment check against the claim. If the grounding rate falls below threshold and retries remain,
-the query is refined and control returns to the Researcher. Otherwise the brief is emitted with
-failures listed in `unresolved`.
+Four checks, cheapest first:
+1. Was the cited source actually retrieved?
+2. Do the quoted words appear in it? (Plain code, ignoring spacing and punctuation.)
+3. Does the passage support the claim? (An LLM that sees only the claim and the passage.)
+4. Does a rebuttal really oppose the argument it answers? (An LLM.) Added after early runs scored
+   100% while opposing counsel only repeated our own arguments.
 
-Degrading gracefully is a requirement: exhausting retries produces a brief with honest gaps, never
-a crash and never a silent fabrication.
+One bad citation fails the whole claim. If fewer than 80% of claims pass and retries remain,
+control returns to the Researcher. Otherwise the brief is emitted with failures in `unresolved`.
+Check 2 also yields the exact span the UI highlights.
 
 ### `src/llm/router.py`
-One interface over multiple providers, chosen per node by task weight, with an on-disk response
-cache keyed by prompt hash. Heavy reasoning and cheap extraction do not need the same model, and
-caching keeps repeated evaluation runs from re-billing identical calls.
+One function, `ask()`, used by every agent. Claude writes, Nova searches and checks. One provider
+at a time, chosen in `.env`, with an on-disk cache and hard token limits in both directions.
 
 ### `src/api/`
-- `POST /ingest` — accepts a PDF, returns a `job_id` immediately, processes in the background.
-- `GET /jobs/{job_id}` — status polling.
-- `POST /brief` — runs the graph.
+- `POST /ingest`: accepts a PDF, returns a `job_id`.
+- `POST /brief`: starts the agents, returns a `job_id`.
+- `GET /jobs/{job_id}`: status, live agent events, and the result.
+- `GET /demo`, `GET /demo/{id}`: saved sample briefs.
 - `GET /health`.
+
+An uploaded case is **never** added to the judgment library. Otherwise the agents could cite the
+user's own filing as precedent. The PDF is saved to a private S3
+bucket under a random name when `S3_BUCKET` is set, and no copy stays on the server.
 
 ### `web/` (Next.js + Tailwind)
 - Upload with live ingestion progress.
@@ -161,16 +125,13 @@ system's work in one click.
 
 ## 6. Evaluation
 
-A hand-written golden set of ~30 questions over the corpus, each with a known correct source.
-
 | Metric | Measures | Method |
 |---|---|---|
-| **Recall@5** | retrieval quality | Is the known-correct chunk in the top 5? No LLM involved. |
-| **Grounding rate** | hallucination | % of claims whose citation resolves to a real retrieved span. |
-| **Faithfulness** | reasoning quality | LLM-as-judge: does the claim follow from the cited span? |
+| **Recall@5** | retrieval | Is the known-correct chunk in the top 5? 15 questions, no LLM. |
+| **Verifier catch rate and false alarms** | can the checker be fooled? | Hand-labelled true, overreaching, reversed and off-topic claims. |
+| **Grounding rate** | hallucination | Share of claims that pass every check, before and after the retry loop. |
 
-Run via `pytest`, emitting `evals/SCORECARD.md`, measured at three stages: dense-only baseline,
-after hybrid + rerank, and after the verifier loop. Published in the README.
+Results: `evals/SCORECARD.md` (retrieval) and `evals/AGENT_SCORECARD.md` (agents).
 
 An AI system without measurements is a demo. The scorecard is what makes this one an engineering
 project.
@@ -182,7 +143,7 @@ project.
 | LangGraph | the verifier loop is a cycle | LCEL chains are DAGs |
 | Qdrant | free, self-hostable, dense + sparse in one service | Pinecone (paid), Chroma (less representative of production) |
 | fastembed (ONNX) | strong CPU embeddings without a ~2GB PyTorch dependency | sentence-transformers |
-| Multi-provider router | cost/latency fit per node; no single rate-limit wall | one provider everywhere |
+| Claude Haiku 5.5 to write, Amazon Nova 2 Lite to search and check, both on Bedrock | the checker is not the model that wrote the claims; no free-tier token ceiling | one model for both jobs; Nova Sonic (voice only, no Converse API); free tiers, where 8,000 tokens a minute cannot carry a multi-agent run |
 | BM25 + dense via RRF | exact legal tokens defeat pure semantic search | dense only |
 | FastAPI BackgroundTasks | sufficient for current scale; ceiling documented in code | Celery + Redis |
 | Next.js + Tailwind | citation drill-down needs real interactivity | Streamlit |
@@ -191,7 +152,9 @@ project.
 - Job state is an in-memory dict: lost on restart, single-process only. Upgrade path is Redis or
   a jobs table.
 - The corpus is a curated subset, not exhaustive case law.
-- LLM-as-judge faithfulness scoring inherits the judge model's own biases.
+- The verifier's last two checks are a model's opinion.
+- "Verified" means the passage supports the claim, not that the argument is good.
+- Case text is sent to the LLM provider, and to LangSmith when tracing is on.
 - No fine-tuning: with a corpus this size, retrieval quality dominates generation quality, so
   effort went to hybrid search and verification instead.
 

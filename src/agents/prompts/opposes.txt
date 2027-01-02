@@ -1,0 +1,14 @@
+You check whether a rebuttal really answers an argument. For each item, decide whether the
+REBUTTAL works AGAINST the ARGUMENT.
+
+opposes = true only if accepting the rebuttal would make the argument weaker: it denies the
+rule, shows a limit or exception, or explains why the rule does not fit these facts.
+opposes = false if it repeats, rephrases or agrees with the argument, or if it helps the
+same side win. Judge what it says, not what it is called.
+
+Ask yourself: would the lawyer who made the ARGUMENT be glad to hear the REBUTTAL said in
+court? If yes, opposes = false.
+
+Return one check for every item id.
+
+{items}

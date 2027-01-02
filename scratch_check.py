@@ -2,7 +2,7 @@
 
 The entire point: prove every external dependency works BEFORE any real code
 depends on it. Each check is isolated in its own try/except so one failure
-doesn't mask the other four. You want all five results in one run, not a
+doesn't mask the others. You want every result in one run, not a
 whack-a-mole session where you fix one thing and discover the next.
 
 Run:  python scratch_check.py
@@ -28,30 +28,20 @@ def check(name):
 
 
 from src.config import settings  # noqa: E402
-from src.llm.router import as_text  # noqa: E402
+from src.llm.router import as_text, get_llm  # noqa: E402
 
 
-@check("1. Gemini")
-def _gemini():
-    from langchain_google_genai import ChatGoogleGenerativeAI
-    llm = ChatGoogleGenerativeAI(
-        model=settings.fallback_model,
-        google_api_key=settings.google_api_key,
-        max_retries=1,
-        timeout=15,  # fail fast: a saturated free tier should not stall setup
-    )
-    return as_text(llm.invoke("Reply with exactly: OK"))
+@check("1a. Main LLM")
+def _main_llm():
+    return f"{settings.bedrock_model}: " + as_text(get_llm("reason").invoke("Reply with exactly: OK"))
 
 
-@check("2. Groq")
-def _groq():
-    from langchain_groq import ChatGroq
-    llm = ChatGroq(model=settings.reason_model, api_key=settings.groq_api_key,
-                   max_retries=1, timeout=15)
-    return as_text(llm.invoke("Reply with exactly: OK"))
+@check("1b. Second LLM")
+def _second_llm():
+    return f"{settings.bedrock_second_model}: " + as_text(get_llm("fast").invoke("Reply with exactly: OK"))
 
 
-@check("3. fastembed")
+@check("2. fastembed")
 def _embed():
     from fastembed import TextEmbedding
     # First run downloads the model (~50MB) - that is expected, not a hang.
@@ -63,7 +53,7 @@ def _embed():
     return f"{len(vec)} dimensions"
 
 
-@check("4. Qdrant")
+@check("3. Qdrant")
 def _qdrant():
     from qdrant_client import QdrantClient
     client = QdrantClient(url=settings.qdrant_url)
@@ -71,7 +61,7 @@ def _qdrant():
     return f"connected, collections={cols}"
 
 
-@check("5. Tesseract")
+@check("4. Tesseract")
 def _tesseract():
     import pytesseract
     from PIL import Image, ImageDraw
@@ -95,4 +85,4 @@ if failed:
     print(f"\n{len(failed)} check(s) failed: {', '.join(failed)}")
     print("Paste the traceback above - do not fix it silently.")
     sys.exit(1)
-print("\nAll five green. Environment is ready.\n")
+print("\nAll green. Environment is ready.\n")

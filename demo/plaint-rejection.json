@@ -1,0 +1,239 @@
+{
+ "id": "plaint-rejection",
+ "summary": "A plaintiff fights to keep a property suit alive after it was rejected as time-barred.",
+ "case": {
+  "filename": "plaint-rejection.pdf",
+  "pages": 1,
+  "ocr_pages": 0,
+  "case_title": "Lakshmi Narayan Rao v. Prakash Shetty and Others",
+  "court": "High Court of Karnataka at Bengaluru",
+  "date": "",
+  "petitioner": "Lakshmi Narayan Rao",
+  "respondent": "Prakash Shetty and Others",
+  "case_facts": "The appellant owned a house site in Mysuru purchased in 1998. He gave the first respondent a limited power of attorney in 2005 while working abroad. In 2011, the first respondent used that power to execute a sale deed of the property in favor of his brother (second respondent) without the appellant's knowledge or benefit. The appellant returned to India in December 2019 and discovered the sale on 14 January 2020. He filed suit on 2 September 2021 seeking declaration that the sale is invalid and recovery of possession. The respondents moved to dismiss under Order VII Rule 11(d) CPC arguing the sale was registered in 2011 and the suit was barred by limitation. The trial court agreed and dismissed the plaint without evidence, finding the appellant should have known of the sale in 2011.",
+  "statutes_cited": [
+   "Order VII Rule 11, Code of Civil Procedure, 1908"
+  ],
+  "issues": [
+   "Whether a plaint can be rejected under Order VII Rule 11 as barred by limitation when the date of knowledge is pleaded and disputed.",
+   "Whether the court may look beyond the averments in the plaint at that stage."
+  ]
+ },
+ "brief": {
+  "side": "petitioner",
+  "position": "",
+  "arguments": [
+   {
+    "arg_id": "A1.1",
+    "claim": "When the date of knowledge is specifically pleaded in the plaint, the issue of limitation becomes a mixed question of law and fact that cannot be decided summarily at the Order VII Rule 11 stage.",
+    "reasoning": "In our case, the appellant has specifically pleaded that he discovered the unauthorized sale only on 14 January 2020 when he returned to India, and filed suit within three years of that date. The plaint clearly states he had no knowledge of the 2011 transaction while working abroad. This factual dispute about when he first had knowledge requires evidence and cannot be resolved at the threshold.",
+    "citations": [
+     {
+      "chunk_id": "015_2025_4_2006_2027_EN:7",
+      "quote": "Once the date of knowledge is specifically pleaded and forms the basis of the cause of action, the issue of limitation cannot be decided summarily. It becomes a mixed question of law and fact, which cannot be adjudicated at the threshold stage under Order VII Rule 11 CPC.",
+      "span": [
+       864,
+       1140
+      ]
+     }
+    ],
+    "rebuts": "",
+    "grounded": true,
+    "reason": "The passage explicitly states that when the date of knowledge is specifically pleaded, the issue of limitation becomes a mixed question of law and fact that cannot be decided summarily at the Order VII Rule 11 stage, matching the claim exactly."
+   },
+   {
+    "arg_id": "A1.2",
+    "claim": "At the Order VII Rule 11 stage, only the averments in the plaint are germane, and the court cannot consider defenses or contentions raised by the defendants.",
+    "reasoning": "The respondents argue that the appellant should have known of the sale in 2011 because it was registered, but this is their defense. Our plaint specifically alleges lack of knowledge until January 2020. The court must accept these averments as true at this preliminary stage and cannot reject the plaint based on the defendants' contentions about constructive notice.",
+    "citations": [
+     {
+      "chunk_id": "015_2025_4_2006_2027_EN:8",
+      "quote": "The defence available to the defendants or the plea taken by them in the written statement or any application filed by them, cannot be the basis to decide the application under Order 7 Rule 11(d). Only the averments in the plaint are germane.",
+      "span": [
+       0,
+       246
+      ]
+     }
+    ],
+    "rebuts": "",
+    "grounded": true,
+    "reason": "The passage directly states that only the averments in the plaint are germane at the Order VII Rule 11 stage and that defenses or contentions raised by defendants cannot be considered, fully supporting the claim."
+   },
+   {
+    "arg_id": "A1.3",
+    "claim": "Rejection of a plaint under Order VII Rule 11 on limitation grounds is justified only when the foundational facts pleaded in the plaint themselves show the suit is hopelessly barred, not when the date of knowledge is disputed.",
+    "reasoning": "Our plaint pleads discovery in January 2020 and suit filing in September 2021, well within the three-year limitation period from the date of knowledge under Article 59. The respondents' argument about constructive notice from registration date is not a foundational fact pleaded in our plaint but their defense. The plaint does not ex facie show the suit is time-barred.",
+    "citations": [
+     {
+      "chunk_id": "059_2025_4_521_528_EN:4",
+      "quote": "Though the question of limitation generally is mixed question of law and facts, when upon meaningful reading of the plaint, the court can come to a conclusion that under the given circumstances, after dissecting the vices of clever drafting creating an illusion of cause of action, the suit is hopelessly barred and the plaint can be rejected under Order VII Rule 11.",
+      "span": [
+       934,
+       1306
+      ]
+     }
+    ],
+    "rebuts": "",
+    "grounded": true,
+    "reason": "The passage indicates that rejection of a plaint under Order VII Rule 11 on limitation grounds is permissible only when the foundational facts in the plaint show the suit is hopelessly barred, not when the date of knowledge is disputed, aligning with the claim."
+   }
+  ],
+  "rebuttals": [
+   {
+    "arg_id": "R1.1",
+    "claim": "When a registered sale deed is involved, constructive notice arises from the date of registration, and the court can reject a plaint under Order VII Rule 11 if it appears hopelessly barred despite clever drafting about date of knowledge.",
+    "reasoning": "The petitioner's argument that the date of knowledge creates a mixed question of law and fact ignores the established principle that registration of a document provides constructive notice. In this case, the sale deed was registered in 2011, and the petitioner's claim of discovering it only in 2020 after nine years strains credulity. The court can examine whether clever drafting has created an illusion of a cause of action and reject the plaint if it appears hopelessly barred.",
+    "citations": [
+     {
+      "chunk_id": "059_2025_4_521_528_EN:4",
+      "quote": "When a portion of the property has been conveyed by court auction and registered in the first instance and when another portion has been conveyed by a registered sale deed in 1952, there is a constructive notice from the date of registration and the presumption under Section 3 of the Transfer of Property Act, comes into operation.",
+      "span": [
+       132,
+       469
+      ]
+     },
+     {
+      "chunk_id": "059_2025_4_521_528_EN:4",
+      "quote": "Though the question of limitation generally is mixed question of law and facts, when upon meaningful reading of the plaint, the court can come to a conclusion that under the given circumstances, after dissecting the vices of clever drafting creating an illusion of cause of action, the suit is hopelessly barred and the plaint can be rejected under Order VII Rule 11.",
+      "span": [
+       934,
+       1306
+      ]
+     }
+    ],
+    "rebuts": "A1.1",
+    "grounded": true,
+    "reason": "The passage discusses constructive notice from registration of a sale deed and affirms that a plaint can be rejected under Order VII Rule 11 when, after meaningful reading, the court concludes the suit is hopelessly barred due to clever drafting, supporting the claim."
+   },
+   {
+    "arg_id": "R1.2",
+    "claim": "The court has a duty to examine the plaint meaningfully to determine if clever drafting has created an illusion of a cause of action, and can reject the plaint under Order VII Rule 11 if the suit appears hopelessly barred despite the averments.",
+    "reasoning": "While only plaint averments are considered at the Order VII Rule 11 stage, the court must conduct a meaningful reading to determine if the suit is manifestly vexatious or meritless. The petitioner's claim of discovering a 2011 registered sale only in 2020, nine years later, despite constructive notice arising from registration, suggests clever drafting to create an illusion of a cause of action. The court can nip such bogus litigation in the bud.",
+    "citations": [
+     {
+      "chunk_id": "015_2025_4_2006_2027_EN:12",
+      "quote": "The learned Munsif must remember that if on a meaningful — not formal — reading of the plaint it is manifestly vexatious, and meritless, in the sense of not disclosing a clear right to sue, he should exercise his power under Order 7 Rule 11 CPC taking care to see that the ground mentioned therein is fulfilled.",
+      "span": [
+       798,
+       1114
+      ]
+     },
+     {
+      "chunk_id": "015_2025_4_2006_2027_EN:12",
+      "quote": "And, if clever drafting has created the illusion of a cause of action, nip it in the bud at the first hearing by examining the party searchingly under Order 10 CPC.",
+      "span": [
+       1116,
+       1283
+      ]
+     }
+    ],
+    "rebuts": "A1.2",
+    "grounded": true,
+    "reason": "The passage emphasizes the court's duty to examine the plaint meaningfully to detect clever drafting creating an illusion of a cause of action and to reject the plaint under Order VII Rule 11 if the suit appears hopelessly barred, directly supporting the claim."
+   },
+   {
+    "arg_id": "R1.3",
+    "claim": "When a registered sale deed is involved, constructive notice arises from registration date, and a claim of discovering it nine years later can be examined as potentially clever drafting creating an illusion of a cause of action.",
+    "reasoning": "The petitioner's plaint alleges discovery of a 2011 registered sale only in 2020. However, registration provides constructive notice under law, making such delayed discovery inherently suspect. The court can examine whether this constitutes clever drafting to overcome limitation. Given the nine-year gap between registration and alleged discovery, the plaint ex facie shows the suit is hopelessly barred, as any reasonable person would have constructive notice from the registration date.",
+    "citations": [
+     {
+      "chunk_id": "059_2025_4_521_528_EN:4",
+      "quote": "When a portion of the property has been conveyed by court auction and registered in the first instance and when another portion has been conveyed by a registered sale deed in 1952, there is a constructive notice from the date of registration and the presumption under Section 3 of the Transfer of Property Act, comes into operation.",
+      "span": [
+       132,
+       469
+      ]
+     },
+     {
+      "chunk_id": "059_2025_4_521_528_EN:4",
+      "quote": "Though the question of limitation generally is mixed question of law and facts, when upon meaningful reading of the plaint, the court can come to a conclusion that under the given circumstances, after dissecting the vices of clever drafting creating an illusion of cause of action, the suit is hopelessly barred and the plaint can be rejected under Order VII Rule 11.",
+      "span": [
+       934,
+       1306
+      ]
+     }
+    ],
+    "rebuts": "A1.3",
+    "grounded": true,
+    "reason": "The passage links constructive notice from registration of a sale deed with the possibility of clever drafting creating an illusion of a cause of action, and supports examining such claims under Order VII Rule 11, aligning with the claim."
+   }
+  ],
+  "unresolved": [],
+  "sources": {
+   "015_2025_4_2006_2027_EN:7": {
+    "title": "P. Kumarakurubaran v. P. Narayanan & Ors., [2025] 4 S.C.R. 2006",
+    "text": "Kumarakurubaran v. P. Narayanan & Ors.\nthe suit instituted by the appellant was barred by limitation. While \nthe trial Court rejected the said application holding that the issue of \nlimitation involved a mixed question of law and fact, the High Court \nin revision, took a contrary view and allowed the application filed \nunder Order VII Rule 11 CPC and rejected the plaint solely on the \nground that the suit was barred by limitation. \n12.1.\n\nHowever, we are of the considered view that the issue as to \nwhether the appellant had prior notice or reason to be aware \nof the transaction at an earlier point of time, or whether the \nplea regarding the date of knowledge is credible, are matters \nthat necessarily require appreciation of evidence. At this \npreliminary stage, the averments made in the plaint must \nbe taken at their face value and assumed to be true. Once \nthe date of knowledge is specifically pleaded and forms the \nbasis of the cause of action, the issue of limitation cannot be \ndecided summarily. It becomes a mixed question of law and \nfact, which cannot be adjudicated at the threshold stage under \nOrder VII Rule 11 CPC. Therefore, rejection of the plaint on \nthe ground of limitation without permitting the parties to lead \nevidence, is legally unsustainable.\n12.2. In this regard, we may usefully refer to the following decisions \nof this Court, which have consistently held that when the \nquestion of limitation involves disputed facts or hinges on \nthe date of knowledge, such issues cannot be decided at the \nstage of Order VII Rule 11 CPC:\n(i) Daliben Valjibhai & Others v. Prajapati Kodarbhai \nKachrabhai & Another7 \n“10. The First Appellate Court came to the \nconclusion that the defendants made an \napplication for correcting the revenue records \nonly in the year 2017 and on the said application \nthe Deputy Collector issued notice to the \nplaintiffs in March 2017 and that was the time \nwhen the plaintiffs came to know about the \nexecution of the sale deed. It is under these \ncircumstances that the suit was instituted in the \n7 2024 SCC OnLine SC 4105\nyear 2017. While the High Court came to the \ncorrect conclusion that under Article 59 of the \nLimitation Act, a suit can be instituted within 3 \nyears of the knowledge, it proceeded to return \na finding that in cases where the document is \nregistered, the knowledge must be presumed \nfrom the date of registration.\n11.\n12. Further, in Chhotanben v. Kirtibhai \nJalkrushnabhai Thakkar where again a suit for \ncancellation of sale deed was opposed through \nan application under Order 7 Rule 11, on ground \nof limitation, this Court specifically held that \nlimitation in all such cases will arise from date \nof knowledge. The relevant portion is as follows:\n“15. What is relevant for answering the matter \nin issue in the context of the application under \nOrder 7 Rule 11(d) CPC, is to examine the \naverments in the plaint. The plaint is required \nto be read as a whole. The defence available \nto the defendants or the plea taken by them in \nthe written statement or any application filed \nby them, cannot be the basis to decide the \napplication under Order 7 Rule 11(d). Only \nthe averments in the plaint are germane. It is \ncommon ground that the registered sale deed \nis dated 18-10-1996. The limitation to challenge \nthe registered sale deed ordinarily would start \nrunning from the date on which the sale deed \nwas registered."
+   },
+   "059_2025_4_521_528_EN:4": {
+    "title": "Smt. Uma Devi and Ors. v. Sri. Anand Kumar and Ors., [2025] 4 S.C.R. 521",
+    "text": "(2024 SCC OnLine SC 3844) \nto substantiate the contention that the suit was barred by limitation. \nIt was observed as follows:\n“16. When a portion of the property has been conveyed \nby court auction and registered in the first instance and \nwhen another portion has been conveyed by a registered \nsale deed in 1952, there is a constructive notice from the \ndate of registration and the presumption under  Section \n3 of the Transfer of Property Act, comes into operation.\n\nThe possession, in the present case, also has been rested \nwith the appellant before several decades, which operates \nas notice of title.\nSmt. Uma Devi and Ors. v. Sri. Anand Kumar and Ors.\n17. XXX\n18. Continuing further with the plea of limitation, the Courts \nbelow have held that 23 (1977) 4 SCC 467 the question \nof the suit being barred by limitation can be decided at \nthe time of trial as the question of limitation is a mixed \nquestion of law and facts. Though the question of limitation \ngenerally is mixed question of law and facts, when upon \nmeaningful reading of the plaint, the court can come to \na conclusion that under the given circumstances, after \ndissecting the vices of clever drafting creating an illusion \nof cause of action, the suit is hopelessly barred and the \nplaint can be rejected under Order VII Rule 11”.\n15. In Madanuri Sri Rama Chandra Murthy v. Syed Jalal (2017) 13 \nSCC 174, this court laid down the scope of Order 7 Rule 11 CPC :\n“The plaint can be rejected under Order VII Rule 11 if \nconditions enumerated in the said provision are fulfilled. \nIt is needless to observe that the power under Order VII \nRule 11, CPC can be exercised by the Court at any stage \nof the suit. The relevant facts which need to be looked \ninto for deciding the application are the averments of \nthe plaint only. If on an entire and meaningful reading of \nthe plaint, it is found that the suit is manifestly vexatious \nand meritless in the sense of not disclosing any right to \nsue, the court should exercise power under Order VII \nRule 11,  CPC. Since the power conferred on the Court \nto terminate civil action at the threshold is drastic, the \nconditions enumerated under Order VII Rule 11 of CPC to \nthe exercise of power of rejection of plaint have to be \nstrictly adhered to. The averments of the plaint have to \nbe read as a whole to find out whether the averments \ndisclose a cause of action or whether the suit is barred \nby any law. It is needless to observe that the question as \nto whether the suit is barred by any law, would always \ndepend upon the facts and circumstances of each case. \nThe averments in the written statement as well as the \ncontentions of the defendant are wholly immaterial while \nconsidering the prayer of the defendant for rejection of the \nplaint. Even when, the allegations made in the plaint are \nDigital Supreme Court Reports\ntaken to be correct as a whole on their face value, if they \nshow that the suit is barred by any law, or do not disclose \ncause of action, the application for rejection of plaint can \nbe entertained and the power under Order V11 Rule 11 \nof CPC can be exercised. If clever drafting of the plaint \nhas created the illusion of a cause of action, the court will \nnip it in the bud at the earliest so that bogus litigation will \nend at the earlier stage”. \n16. In Dahiben v. Arvindbhai Kalyanji Bhanusali (2020) 7 SCC 366, \nit is stated as under – \n“The underlying object of Order VII Rule 11 (a) is that if in \na suit, no cause of action is disclosed, or the suit is barred \nby limitation under Rule 11 (d), the Court would not permit \nthe plaintiff to unnecessarily protract the proceedings in \nthe suit."
+   },
+   "015_2025_4_2006_2027_EN:8": {
+    "title": "P. Kumarakurubaran v. P. Narayanan & Ors., [2025] 4 S.C.R. 2006",
+    "text": "The defence available \nto the defendants or the plea taken by them in \nthe written statement or any application filed \nby them, cannot be the basis to decide the \napplication under Order 7 Rule 11(d). Only \nthe averments in the plaint are germane. It is \ncommon ground that the registered sale deed \nis dated 18-10-1996. The limitation to challenge \nthe registered sale deed ordinarily would start \nrunning from the date on which the sale deed \nwas registered.\n\nHowever, the specific case of \nthe appellant-plaintiffs is that until 2013 they had \nno knowledge whatsoever regarding execution \nof such sale deed by their brothers, original \nDefendants 1 and 2, in favour of Jaikrishnabhai \nPrabhudas Thakkar or Defendants 3 to 6. They \nacquired that knowledge on 26-12-2012 and \nimmediately took steps to obtain a certified \ncopy of the registered sale deed and on receipt \nthereof they realised the fraud played on them by \nP. Kumarakurubaran v. P. Narayanan & Ors.\ntheir brothers concerning the ancestral property \nand two days prior to the filing of the suit, had \napproached their brothers (original Defendants 1 \nand 2) calling upon them to stop interfering with \ntheir possession and to partition the property \nand provide exclusive possession of half (½) \nportion of the land so designated towards their \nshare. However, when they realised that the \noriginal Defendants 1 and 2 would not pay any \nheed to their request, they had no other option \nbut to approach the court of law and filed the \nsubject suit within two days therefrom. According \nto the appellants, the suit has been filed within \ntime after acquiring the knowledge about the \nexecution of the registered sale deed. In this \ncontext, the trial court opined that it was a triable \nissue and declined to accept the application filed \nby Respondent 1-Defendant 5 for rejection of \nthe plaint under Order 7 Rule 11(d). That view \ncommends to us.\n…\n19. In the present case, we find that the \nappellant-plaintiffs have asserted that the suit \nwas filed immediately after getting knowledge \nabout the fraudulent sale deed executed by \noriginal Defendants 1 and 2 by keeping them \nin the dark about such execution and within two \ndays from the refusal by the original Defendants \n1 and 2 to refrain from obstructing the peaceful \nenjoyment of use and possession of the \nancestral property of the appellants. We affirm \nthe view taken by the trial court that the issue \nregarding the suit being barred by limitation in the \nfacts of the present case, is a triable issue and \nfor which reason the plaint cannot be rejected \nat the threshold in exercise of the power under \nOrder 7 Rule 11(d) CPC.”\n(emphasis supplied)\n13. In view of the above, there was no justification \nfor the High Court in allowing the application \nunder Order 7 Rule 11, on issues that were not \nevident from the plaint averments itself. The High \nCourt was also not justified in holding that the \nlimitation period commences from the date of \nregistration itself. In this view of the matter the \njudgment of the High Court is unsustainable.”\n(ii) Salim D. Agboatwala & Others v. Shamalji Oddhavji \nThakkar & Others8 \n“11. As observed by this Court in P.V. Guru Raj \nReddy v. P. Neeradha Reddy [(2015) 8 SCC \n331: (2015) 4 SCC (Civ) 100], the rejection of \nplaint under Order 7 Rule 11 is a drastic power \nconferred on the court to terminate a civil action \nat the threshold. Therefore, the conditions \nprecedent to the exercise of the power are \nstringent and it is especially so when rejection \nof plaint is sought on the ground of limitation."
+   },
+   "015_2025_4_2006_2027_EN:12": {
+    "title": "P. Kumarakurubaran v. P. Narayanan & Ors., [2025] 4 S.C.R. 2006",
+    "text": "In \nother words, what needs to be looked into in \ndeciding such an application are the averments \nin the plaint. At that stage, the pleas taken \nby the defendant in the written statement are \nwholly irrelevant and the matter is to be decided \nonly on the plaint averments. These principles \nhave been reiterated in Raptakos Brett & Co. \nLtd. v.\n\nGanesh Property [(1998) 7 SCC 184] \nand Mayar (H.K.) Ltd. v. Vessel M.V. Fortune \nExpress [(2006) 3 SCC 100].\n12. It is also useful to refer the judgment in T. \nArivandandam v. T.V. Satyapal [(1977) 4 SCC \n467], wherein while considering the very same \nprovision i.e. Order 7 Rule 11 and the duty of \nthe trial court in considering such application, \nthis Court has reminded the trial Judges with \nthe following observation: (SCC p. 470, para 5)\n‘5. … The learned Munsif must remember that if \non a meaningful — not formal — reading of the \nplaint it is manifestly vexatious, and meritless, in \nthe sense of not disclosing a clear right to sue, \nhe should exercise his power under Order 7 \nRule 11 CPC taking care to see that the ground \nmentioned therein is fulfilled. And, if clever \ndrafting has created the illusion of a cause of \naction, nip it in the bud at the first hearing by \nexamining the party searchingly under Order \n10 CPC. An activist Judge is the answer to \nirresponsible law suits. The trial courts would \ninsist imperatively on examining the party at \nthe first hearing so that bogus litigation can \nbe shot down at the earliest stage. The Penal \nCode is also resourceful enough to meet such \nmen, (Chapter XI) and must be triggered against \nthem.’\nIt is clear that if the allegations are vexatious \nand meritless and not disclosing a clear right or \nmaterial(s) to sue, it is the duty of the trial Judge \nto exercise his power under Order 7 Rule 11. If \nclever drafting has created the illusion of a cause \nof action as observed by Krishna Iyer, J. in the \nabovereferred decision [T. Arivandandam v. T.V. \nSatyapal, (1977) 4 SCC 467], it should be nipped \nin the bud at the first hearing by examining the \nparties under Order 10 of the Code.”\nP. Kumarakurubaran v. P. Narayanan & Ors.\n14. All these events have been reiterated in \nPara 28 of the plaint, dealing with the cause \nof action for filing of the suit. Indeed, the said \npara opens with the expression “the cause of \naction to file the suit accrued in favour of the \nplaintiff and against the defendants when the \nillegal recoveries were noticed and letter dated \n21-7-2000 was sent to the defendants to clarify \nas to how the interest was being calculated”. \nThis averment cannot be read in isolation.\n….\n22. It is well-established position that the cause \nof action for filing a suit would consist of bundle \nof facts. Further, the factum of the suit being \nbarred by limitation, ordinarily, would be a mixed \nquestion of fact and law. Even for that reason, \ninvoking Order 7 Rule 11 CPC is ruled out. In \nthe present case, the assertion in the plaint is \nthat the appellant verily believed that its claim \nwas being processed by the regional office and \nthe regional office would be taking appropriate \ndecision at the earliest. That belief was shaken \nafter receipt of letter from the Senior Manager of \nthe Bank, dated 8-5-2002 followed by another \nletter dated 19-9-2002 to the effect that the action \ntaken by the Bank was in accordance with the \nrules and the appellant need not correspond with \nthe Bank in that regard any further."
+   }
+  },
+  "grounding_rate": 1.0,
+  "passes": 1,
+  "cost_usd": 0.01857502,
+  "trace": [
+   {
+    "node": "researcher",
+    "pass": 1,
+    "ms": 2808,
+    "tokens_in": 1278,
+    "tokens_out": 74,
+    "cost_usd": 0.0005683999999999999,
+    "note": "Found 6 passages in 2 judgments",
+    "detail": [
+     "For us: Order VII Rule 11 CPC limitation knowledge disputed appellant power of attorney fraudulent sale Mysuru property limitation period",
+     "Against us: Order VII Rule 11 CPC plaint dismissal limitation barred registered sale knowledge constructive limitation period Mysuru property"
+    ]
+   },
+   {
+    "node": "counsel",
+    "pass": 1,
+    "ms": 32667,
+    "tokens_in": 5202,
+    "tokens_out": 622,
+    "cost_usd": 0.00523032,
+    "note": "Wrote 3 arguments",
+    "detail": []
+   },
+   {
+    "node": "opposing_counsel",
+    "pass": 1,
+    "ms": 25403,
+    "tokens_in": 9760,
+    "tokens_out": 1226,
+    "cost_usd": 0.0093576,
+    "note": "Wrote 3 rebuttals",
+    "detail": []
+   },
+   {
+    "node": "verifier",
+    "pass": 1,
+    "ms": 13323,
+    "tokens_in": 5479,
+    "tokens_out": 710,
+    "cost_usd": 0.0034186999999999998,
+    "note": "6 of 6 claims verified",
+    "detail": []
+   },
+   {
+    "node": "finalize",
+    "pass": 1,
+    "ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "note": "Every claim verified",
+    "detail": []
+   }
+  ]
+ }
+}

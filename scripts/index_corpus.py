@@ -18,7 +18,7 @@ from pathlib import Path
 # fixes it for direct script runs.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.ingest.chunker import chunk_document  # noqa: E402
+from src.ingest.chunker import Chunk, chunk_document  # noqa: E402
 from src.ingest.parser import parse_text_file  # noqa: E402
 from src.config import settings  # noqa: E402
 from src.retrieval.store import ensure_collection, index_chunks  # noqa: E402
@@ -31,6 +31,13 @@ def main() -> None:
     recreate = "--recreate" in sys.argv
 
     files = sorted(CORPUS.glob("*.txt"))
+    if not files and CHUNKS_PATH.exists():
+        # A deployed copy ships chunks.jsonl but not the raw judgments.
+        rows = CHUNKS_PATH.read_text(encoding="utf-8").splitlines()
+        chunks = [Chunk(**json.loads(row)) for row in rows if row.strip()]
+        ensure_collection(recreate=recreate)
+        print(f"indexed {index_chunks(chunks)} chunks from {CHUNKS_PATH}")
+        return
     if not files:
         raise SystemExit(f"No documents in {CORPUS} - run scripts/fetch_corpus.py first")
 
